@@ -1,5 +1,5 @@
 /* ==========================================================
-   Sundarban Explorer – script.js
+   SundarbanDelta – script.js
    ========================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     const $  = (s, el = document) => el.querySelector(s);
