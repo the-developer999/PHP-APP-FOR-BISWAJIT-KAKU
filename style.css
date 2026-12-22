@@ -1,5 +1,5 @@
 /* ==========================================================
-   Sundarban Explorer – style.css
+   SundarbanDelta – style.css
    ========================================================== */
 :root {
     --green-900: #0d2b1f;
@@ -48,8 +48,22 @@ h3 { font-size: 1.3rem; margin-bottom: 8px; }
 .header { position: fixed; inset: 0 0 auto 0; z-index: 100; padding: 22px 0; transition: background .3s, padding .3s, box-shadow .3s; }
 .header.scrolled { background: var(--green-900); padding: 12px 0; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
-.logo { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; color: var(--white); }
-.logo span { color: var(--gold); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: .2px; }
+.logo img { width: 44px; height: 44px; flex-shrink: 0; transition: transform .4s; }
+.logo:hover img { transform: rotate(-8deg) scale(1.05); }
+.logo-text span { color: var(--gold); }
+.header.scrolled .logo img { width: 38px; height: 38px; }
+/* Text logo in the nav */
+.logo-word { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1; text-decoration: none; }
+.logo-name { position: relative; font-family: var(--font-head); font-size: 1.7rem; font-weight: 700; color: var(--white); letter-spacing: -.3px; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.logo-name em { font-style: italic; color: var(--gold); margin-left: 1px; background: linear-gradient(180deg, #f6d27a 0%, #e0a53b 55%, #c78a20 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-name::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 34px; height: 2px; border-radius: 2px; background: var(--gold); transition: width .45s ease; }
+.logo-word:hover .logo-name::after, .logo-word:focus-visible .logo-name::after { width: 100%; }
+.logo-tag { margin-top: 10px; font-family: var(--font-body); font-size: .6rem; font-weight: 500; letter-spacing: 3.6px; text-transform: uppercase; color: rgba(255,255,255,.72); transition: max-height .3s, opacity .3s, margin .3s; max-height: 12px; overflow: hidden; }
+.header.scrolled .logo-name { font-size: 1.45rem; }
+.header.scrolled .logo-tag { max-height: 0; opacity: 0; margin-top: 4px; }
+@media (max-width: 600px) { .logo-name { font-size: 1.4rem; } .logo-tag { font-size: .52rem; letter-spacing: 2.6px; } }
+
 .nav { display: flex; align-items: center; gap: 30px; }
 .nav a { color: var(--white); font-weight: 500; position: relative; }
 .nav a:not(.btn)::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--gold); transition: width .3s; }
@@ -179,7 +193,7 @@ h3 { font-size: 1.3rem; margin-bottom: 8px; }
 .footer h4 { color: var(--white); margin-bottom: 14px; font-size: 1.05rem; }
 .footer-grid a:not(.logo) { display: block; margin-bottom: 8px; transition: color .25s; }
 .footer-grid a:not(.logo):hover { color: var(--gold); }
-.footer .logo { display: inline-block; margin-bottom: 12px; }
+.footer .logo { display: inline-flex; margin-bottom: 12px; }
 .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; font-size: .85rem; }
 
 /* Back to top */
@@ -220,7 +234,7 @@ h3 { font-size: 1.3rem; margin-bottom: 8px; }
    Premium enhancements
    ========================================================== */
 .preloader { position: fixed; inset: 0; background: var(--green-900); z-index: 999; display: grid; place-content: center; text-align: center; color: var(--gold); transition: opacity .6s, visibility .6s; }
-.preloader .paw { font-size: 3rem; animation: pulse 1s infinite alternate; }
+.preloader .paw { margin: 0 auto; animation: pulse 1s infinite alternate; }
 .preloader p { font-family: var(--font-head); letter-spacing: 2px; margin-top: 8px; }
 .preloader.done { opacity: 0; visibility: hidden; }
 @keyframes pulse { to { transform: scale(1.25); opacity: .6; } }
