@@ -1,15 +1,15 @@
 <?php
 /**
- * Sundarban Explorer – Tourism Website
+ * SundarbanDelta – Tourism Website
  * index.php : page markup + booking/enquiry form handling
  */
 session_start();
 
 // ---------- Site data ----------
 $site = [
-    'name'  => 'Sundarban Explorer',
+    'name'  => 'SundarbanDelta',
     'phone' => '+91 98300 00000',
-    'email' => 'hello@sundarbanexplorer.in',
+    'email' => 'hello@sundarbandelta.in',
     'address' => 'Godkhali Jetty, Gosaba, South 24 Parganas, West Bengal 743370',
 ];
 
@@ -100,12 +100,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking'])) {
     <title><?= e($site['name']) ?> – Sundarbans Tours, Tiger Safari & Houseboat Cruises</title>
     <meta name="description" content="Explore the Sundarbans, home of the Royal Bengal Tiger. Boat safaris, eco-resorts, houseboat cruises and guided tours from Kolkata.">
     <meta name="theme-color" content="#0d2b1f">
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= e($site['name']) ?> – Sundarbans Tiger Safari & Houseboat Tours">
     <meta property="og:description" content="Boat safaris, eco-resorts and luxury houseboat cruises in the world's largest mangrove forest.">
     <meta property="og:image" content="assets/images/tiger-riverbank.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://<?= e($_SERVER['HTTP_HOST'] ?? 'sundarbanexplorer.in') ?>/">
+    <link rel="canonical" href="https://<?= e($_SERVER['HTTP_HOST'] ?? 'sundarbandelta.in') ?>/">
     <script type="application/ld+json">
     <?= json_encode([
         '@context' => 'https://schema.org',
@@ -119,17 +120,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking'])) {
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="preloader" id="preloader"><div class="paw">🐾</div><p>Entering the mangroves…</p></div>
+<div class="preloader" id="preloader"><img class="paw" src="assets/images/logo.svg" alt="" width="72" height="72"><p>Entering the mangroves…</p></div>
 <div class="progress-bar" id="progressBar"></div>
 
 <!-- Header -->
 <header class="header" id="header">
     <div class="container nav-wrap">
-        <a href="#home" class="logo">🐅 <span>Sundarban</span>Explorer</a>
+        <a href="#home" class="logo logo-word" aria-label="SundarbanDelta home">
+            <span class="logo-name">Sundarban<em>Delta</em></span>
+            <span class="logo-tag">Mangrove Expeditions</span>
+        </a>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
@@ -147,8 +151,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking'])) {
 
 <!-- Hero -->
 <section class="hero" id="home">
-    <video class="hero-video" autoplay muted loop playsinline poster="assets/images/tiger-riverbank.jpg">
-        <source src="assets/hero.mp4" type="video/mp4">
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-crocodile.jpg">
+        <source src="assets/hero-crocodile.mp4" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
@@ -440,7 +444,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['booking'])) {
 <footer class="footer">
     <div class="container footer-grid">
         <div>
-            <a href="#home" class="logo">🐅 <span>Sundarban</span>Explorer</a>
+            <a href="#home" class="logo" aria-label="SundarbanDelta home"><img src="assets/images/logo.svg" alt="" width="44" height="44"><span class="logo-text">Sundarban<span>Delta</span></span></a>
             <p>Responsible tours into the world's largest mangrove forest since 2012.</p>
         </div>
         <div>
